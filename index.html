@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vacancy Finder – SEKU, Kwa Vonza, Kwamveni, KM</title>
+<style>
+@font-face{font-family:Neofolia;src:url(fonts/neofolia.woff) format("woff"),url(fonts/neofolia.otf) format("opentype"),url(fonts/neofolia.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Sk-Modernist";font-weight:400;src:url(fonts/Sk-Modernist-Regular.otf) format("opentype");font-display:swap}
+@font-face{font-family:"Sk-Modernist";font-weight:700;src:url(fonts/Sk-Modernist-Bold.otf) format("opentype");font-display:swap}
+:root{--hd:Neofolia,"Sk-Modernist",system-ui,sans-serif;--bd:"Sk-Modernist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bg:#07131c;--bg2:#0c2230;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--cy:#27d3e6;--or:#ff8a2b;--tx:#e8f4f8;--mu:#8fa9b5}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--bd);background:radial-gradient(1200px 600px at 70% -10%,#12435a 0,transparent 60%),var(--bg);color:var(--tx);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.18;pointer-events:none;mask-image:linear-gradient(#000,transparent 70%)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4vw;backdrop-filter:blur(12px);background:rgba(7,19,28,.6)}
+.logo{font-family:var(--hd);font-weight:400;letter-spacing:.18em;font-size:.85rem;color:var(--cy)}
+nav{display:flex;gap:4px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav a{color:var(--mu);text-decoration:none;font-size:.85rem;padding:7px 16px;border-radius:999px;transition:.2s}
+nav a:hover,nav a.on{background:rgba(39,211,230,.16);color:var(--tx)}
+.btn{border:1px solid var(--line);background:var(--glass);color:var(--tx);border-radius:12px;padding:10px 16px;font:inherit;font-size:.9rem;cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 18px rgba(39,211,230,.25)}
+.btn.p{background:var(--cy);color:#04222a;border-color:var(--cy);font-weight:600}
+main{padding:0 4vw 60px;max-width:1200px;margin:auto}
+.hero{padding:7vh 0 4vh}
+.hero h1{font-family:var(--hd);font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;font-weight:400;max-width:14ch}
+.hero h1 span{color:var(--cy)}
+.hero p{color:var(--mu);margin:14px 0 22px;max-width:46ch}
+.bar{display:flex;gap:10px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:12px;backdrop-filter:blur(10px)}
+.bar input,.bar select,.f input,.f select{flex:1;min-width:140px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:11px 13px;font:inherit}
+.bar input:focus,.f input:focus,.f select:focus{outline:none;border-color:var(--cy)}
+option{background:#0c2230}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mu);padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;transition:.2s}
+.chip.on{background:rgba(39,211,230,.16);color:var(--cy);border-color:var(--cy)}
+.cnt{color:var(--mu);font-size:.85rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,rgba(39,211,230,.08),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:18px;padding:18px;transition:.25s;animation:in .4s both}
+.card:hover{transform:translateY(-4px);border-color:var(--cy)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tag{font-size:.72rem;padding:4px 10px;border-radius:999px;background:rgba(39,211,230,.14);color:var(--cy)}
+.tag.o{background:rgba(255,138,43,.15);color:var(--or)}
+.card h3{font-family:var(--hd);font-size:1.05rem;font-weight:400}
+.meta{display:flex;gap:16px;margin:12px 0;color:var(--mu);font-size:.85rem}
+.meta b{display:block;color:var(--tx);font-size:1.15rem}
+.acts{display:flex;gap:8px}.acts .btn{flex:1;justify-content:center;padding:9px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:40px;border:1px dashed var(--line);border-radius:18px}
+section{margin-top:56px}
+h2{font-family:var(--hd);font-size:1.4rem;font-weight:400;margin-bottom:6px}
+.sub{color:var(--mu);margin-bottom:18px;font-size:.92rem}
+.comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.comm a{padding:16px;justify-content:center}
+.wa:hover{border-color:#25d366!important}.fb:hover{border-color:#4a8bff!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.box{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px}
+.f{display:grid;gap:12px;margin-top:14px}
+.f label{font-size:.8rem;color:var(--mu);display:grid;gap:5px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--or);font-size:.8rem;display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--cy);color:#04222a;padding:12px 20px;border-radius:12px;font-weight:600;transition:.3s;z-index:20}
+.toast.on{transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:.8rem;padding:30px}
+@media(max-width:640px){nav{display:none}.f .two{grid-template-columns:1fr}.hero{padding-top:4vh}}
+.mnav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(7,19,28,.9);backdrop-filter:blur(12px);border-top:1px solid var(--line);justify-content:space-around;padding:10px}
+.mnav a{color:var(--mu);text-decoration:none;font-size:.8rem}
+@media(max-width:640px){.mnav{display:flex}main{padding-bottom:90px}}
+</style></head><body>
+<header>
+ <div class="logo">VACANCY FINDER</div>
+ <nav><a class="on" href="#search">Search</a><a href="#community">Community</a><a href="#" id="navUp">Upload</a></nav>
+ <button class="btn p" id="up1">+ Post vacancy</button>
+</header>
+<main>
+ <div class="hero">
+  <h1>Find your next <span>home</span> near campus.</h1>
+  <p>Vacant houses and plots around SEKU, Kwa Vonza, Kwamveni and KM, posted by comrades and house owners.</p>
+  <div class="bar" id="search">
+   <input id="q" placeholder="Search by name or contact…" aria-label="Search">
+   <select id="ty" aria-label="House type"><option value="">All house types</option><option>Single</option><option>Bedsitter</option><option>One bedroom</option><option>Two bedroom</option></select>
+  </div>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="cnt" id="cnt"></div>
+ <div class="grid" id="grid"></div>
+
+ <section id="community">
+  <h2>Join the community</h2>
+  <p class="sub">Get new vacancies first and connect with other comrades.</p>
+  <div class="comm">
+   <a class="btn wa" href="#" data-k="wac">WhatsApp Channel</a>
+   <a class="btn wa" href="#" data-k="wag">WhatsApp Group</a>
+   <a class="btn fb" href="#" data-k="fbg">Facebook Group</a>
+   <a class="btn fb" href="#" data-k="fbp">Facebook Page</a>
+  </div>
+ </section>
+</main>
+<footer>Vacancy Finder · SEKU · Kwa Vonza · Kwamveni · KM</footer>
+<div class="mnav"><a href="#search">Search</a><a href="#" id="up2">Post</a><a href="#community">Community</a></div>
+
+<div class="modal" id="m"><div class="box">
+ <div class="top"><h2>Post a vacancy</h2><button class="btn" id="x">Close</button></div>
+ <form class="f" id="f" novalidate>
+  <label>Name / plot or house name<input name="name" required placeholder="e.g. Green Apartments"></label>
+  <label>Type of listing<select name="kind"><option>House</option><option>Plot</option></select></label>
+  <label>Location<select name="loc" required><option value="">Choose location</option></select></label>
+  <label>House type<select name="type"><option>Single</option><option>Bedsitter</option><option>One bedroom</option><option>Two bedroom</option></select></label>
+  <div class="two"><label>Number of houses<input name="houses" type="number" min="1" value="1" required></label>
+  <label>Number of rooms<input name="rooms" type="number" min="1" value="1" required></label></div>
+  <label>Contact phone (required)<input name="contact" type="tel" required placeholder="07XX XXX XXX"></label>
+  <div class="err" id="err">Please fill every field. A valid contact number is compulsory.</div>
+  <button class="btn p" style="justify-content:center">Submit vacancy</button>
+ </form>
+</div></div>
+<div class="toast" id="t"></div>
+
+<script>
+// ===== CONFIG: after deploying, paste your Google Apps Script web-app URL (see apps-script.gs) =====
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzC-mnshNJjB7W5bYWHAtaRP-MrKxozsZMyB9ihWY7a7Hhd1T7nqCPiDNLcaeyW-chF/exec";
+const LINKS={wac:"#",wag:"#",fbg:"#",fbp:"#"}; // paste your community links here
+const LOCS=["KV","Kwamveni","SEKU","Kwa Vonza","KM"];
+let data=[
+ {name:"Green Apartments",kind:"House",loc:"SEKU",type:"Bedsitter",houses:4,rooms:1,contact:"0700000001"},
+ {name:"Mama Mutua Plots",kind:"Plot",loc:"Kwa Vonza",type:"Single",houses:6,rooms:1,contact:"0700000002"},
+ {name:"Sunrise Court",kind:"House",loc:"Kwamveni",type:"One bedroom",houses:2,rooms:2,contact:"0700000003"},
+ {name:"KV Heights",kind:"House",loc:"KV",type:"Two bedroom",houses:1,rooms:3,contact:"0700000004"},
+ {name:"KM Student Hostels",kind:"House",loc:"KM",type:"Single",houses:8,rooms:1,contact:"0700000005"}];
+let loc="All";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(){$("#chips").innerHTML=["All",...LOCS].map(l=>`<button class="chip ${l==loc?"on":""}" data-l="${l}">${l}</button>`).join("")}
+function render(){
+ const q=$("#q").value.toLowerCase(),t=$("#ty").value;
+ const r=data.filter(d=>(loc=="All"||d.loc==loc)&&(!t||d.type==t)&&(!q||(d.name+d.contact).toLowerCase().includes(q)));
+ $("#cnt").textContent=r.length+" vacanc"+(r.length==1?"y":"ies")+" found";
+ $("#grid").innerHTML=r.length?r.map((d,i)=>`<div class="card" style="animation-delay:${i*50}ms">
+  <div class="top"><span class="tag">${esc(d.loc)}</span><span class="tag o">${esc(d.kind)}</span></div>
+  <h3>${esc(d.name)}</h3><div style="color:var(--mu);font-size:.85rem">${esc(d.type)}</div>
+  <div class="meta"><div><b>${esc(d.houses)}</b>houses</div><div><b>${esc(d.rooms)}</b>rooms</div></div>
+  <div class="acts"><a class="btn p" href="tel:${esc(d.contact)}">Call</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/254${esc(d.contact).replace(/\D/g,"").replace(/^0/,"")}">WhatsApp</a></div></div>`).join(""):`<div class="empty">No vacancies here yet. Be the first to post one.</div>`;
+}
+function toast(m){const t=$("#t");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
+async function load(){
+ if(!SHEET_URL)return;
+ try{const r=await fetch(SHEET_URL);data=await r.json();render()}catch(e){toast("Could not load listings")}
+}
+$("#chips").onclick=e=>{if(e.target.dataset.l){loc=e.target.dataset.l;chips();render()}};
+$("#q").oninput=render;$("#ty").onchange=render;
+const sel=document.querySelector('[name=loc]');LOCS.forEach(l=>sel.add(new Option(l,l)));
+const open=e=>{e&&e.preventDefault();$("#m").classList.add("on")};
+["#up1","#up2","#navUp"].forEach(s=>$(s).onclick=open);
+$("#x").onclick=()=>$("#m").classList.remove("on");
+$("#m").onclick=e=>{if(e.target.id=="m")$("#m").classList.remove("on")};
+document.querySelectorAll("[data-k]").forEach(a=>a.href=LINKS[a.dataset.k]);
+$("#f").onsubmit=async e=>{
+ e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+ const ok=d.name.trim()&&d.loc&&d.houses>0&&d.rooms>0&&d.contact.replace(/\D/g,"").length>=9;
+ $("#err").style.display=ok?"none":"block";if(!ok)return;
+ if(SHEET_URL){try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)})}catch(x){return toast("Upload failed, try again")}}
+ data.unshift(d);loc="All";chips();render();f.reset();$("#m").classList.remove("on");toast("Vacancy posted");
+};
+chips();render();load();
+</script></body></html>
